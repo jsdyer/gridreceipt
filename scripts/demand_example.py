@@ -33,9 +33,33 @@ def select_example(data):
     return selected
 
 
+def render_directory(output, entry=""):
+    directory = output / "results"
+    directory.mkdir(exist_ok=True)
+    contents = entry or "<p>No captured forecast has a matching demand observation in the current dashboard.</p>"
+    html = f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Ontario electricity demand forecast results · Grid Receipt</title>
+<meta name="description" content="Browse dated comparisons of IESO electricity demand forecasts and reported demand for Ontario delivery hours.">
+<link rel="canonical" href="{BASE}results/"><link rel="stylesheet" href="../style.css"></head>
+<body><header class="top"><a class="brand" href="https://coolcode.ca/">CoolCode.ca</a><nav><a href="../">Grid Receipt</a></nav></header>
+<main><h1>Ontario electricity demand forecast results</h1><p>Read the hourly forecasts alongside the demand IESO reported for the same delivery day.</p>
+{contents}<p><a href="../#explorer">Browse individual forecast receipts</a></p></main>
+<footer><a href="https://coolcode.ca/report/?tool=gridreceipt">Report an issue</a></footer>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></body></html>"""
+    (directory / "index.html").write_text(html)
+    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    urls = [BASE, BASE + "results/"]
+    if entry:
+        urls.append(BASE + ROUTE)
+    for url in urls:
+        ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = url
+    ET.ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+
+
 def render(output, data):
     selected = select_example(data)
     if not selected:
+        render_directory(output)
         return
     day, receipt, pairs = selected
     diffs = [p["value"] - obs["value"] for p,obs in pairs]
@@ -51,7 +75,7 @@ def render(output, data):
 <title>Ontario electricity demand forecast versus actual hourly demand · Grid Receipt</title>
 <meta name="description" content="Compare an IESO demand forecast with reported Ontario electricity demand, hour by hour, including the delivery date, forecast issue and differences in megawatts.">
 <link rel="canonical" href="{BASE+ROUTE}"><link rel="stylesheet" href="../../style.css"></head>
-<body><header class="top"><a class="brand" href="https://coolcode.ca/">CoolCode.ca</a><nav><a href="../../">Grid Receipt</a></nav></header><main>
+<body><header class="top"><a class="brand" href="https://coolcode.ca/">CoolCode.ca</a><nav><a href="../../">Grid Receipt</a> · <a href="../">Forecast results</a></nav></header><main>
 <h1>Ontario electricity demand forecast versus reported demand</h1>
 <p class="intro">On {day}, the forecast and reported hourly demand differed by <strong>{mae:,.1f} MW</strong> on average in absolute terms across {len(pairs)} matched hours.</p>
 <p><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
@@ -66,7 +90,6 @@ def render(output, data):
     target = output / ROUTE
     target.mkdir(parents=True, exist_ok=True)
     (target / "index.html").write_text(html)
-    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    for url in (BASE, BASE + ROUTE):
-        ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = url
-    ET.ElementTree(sitemap).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    entry = (f'<section><h2><a href="./{ROUTE.removeprefix("results/")}">Forecast versus reported demand for {day}</a></h2>'
+             f'<p>{len(pairs)} matched delivery hours. Mean absolute difference: {mae:,.1f} MW.</p></section>')
+    render_directory(output, entry)
