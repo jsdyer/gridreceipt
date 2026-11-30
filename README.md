@@ -6,8 +6,11 @@ Open https://coolcode.ca/gridreceipt/.
 
 <!-- coolcode:guide -->
 Select a saved forecast issue. Positive error means the forecast exceeded reported demand. Archived source issues are marked separately from forecasts captured live; both use the same hourly average demand series.
-The [dated Ontario results directory](https://coolcode.ca/gridreceipt/results/) links to the latest saved comparison. Each result compares the forecast with reported hourly demand in MW, then links to monthly electricity production by source in MWh.
+The dated Ontario results directory links to the latest saved comparison. Each result compares the forecast with reported hourly demand in MW, then links to monthly electricity production by source in MWh.
 <!-- /coolcode:guide -->
+
+[dated Ontario results directory](https://coolcode.ca/gridreceipt/results/)
+
 
 ## Collection
 
