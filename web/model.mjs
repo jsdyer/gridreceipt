@@ -26,3 +26,35 @@ export function valueLabel(value, kind) {
 export function groupReceipts(receipts) {
   return [...new Map(receipts.map(r=>[r.entity,r.label])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));
 }
+
+// IESO numbers hours from 1 to 24 for the fixed EST delivery day.
+export const deliveryStart = row => String(row.delivery_hour - 1).padStart(2, '0') + ':00';
+
+// The dashboard is already sorted by descending capture time. Prefer the
+// latest complete delivery date, then its most recent eligible issue.
+export function receiptChoices(receipts, observations) {
+  let complete, recent;
+  for (const r of receipts) {
+    const matched = matchRows(r, observations, 'grid').filter(row => row.observed !== null);
+    if (!matched.length) continue;
+    recent ??= r;
+    const day = matched[0].delivery_date;
+    const hours = new Set(matched.filter(p => p.delivery_date === day).map(p => p.delivery_hour));
+    if (!day || !Array.from({length:24}, (_, i) => hours.has(i + 1)).every(Boolean)) continue;
+    if (!complete || day > complete.items[0].delivery_date ||
+        (day === complete.items[0].delivery_date && (r.issued_at || r.captured_at) >
+          (complete.issued_at || complete.captured_at))) complete = r;
+  }
+  return {complete, recent, newest:receipts[0]};
+}
+
+export function hourChoices(rows) {
+  let largest = -1;
+  let peak = -1;
+  rows.forEach((row, i) => {
+    if (!Number.isFinite(row.observed)) return;
+    if (largest === -1 || Math.abs(row.error) > Math.abs(rows[largest].error)) largest = i;
+    if (peak === -1 || row.observed > rows[peak].observed) peak = i;
+  });
+  return {largest, peak};
+}

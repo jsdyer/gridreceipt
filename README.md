@@ -29,6 +29,22 @@ The default build is offline. Collectors validate before saving; failed collecti
 
 The dashboard loads the most recent 14 days of captures. Older receipts remain downloadable through `data/archive.json` and retained in Git history. The archive is the durable record; Actions artifact retention is unrelated. Observation revisions remain in their dated source receipts; the dashboard uses the latest reading (or earliest stop encounter for transit). CSV export covers the selected receipt and filter. JSON and individual compressed receipt downloads preserve source links.
 
+## Reading the hourly chart
+
+Full day opens the most recent delivery date with 24 reported hours for a
+single saved forecast. For that date, the latest eligible issue is used.
+Latest match chooses the most recently captured receipt with one or more
+observations. Newest opens the latest capture even when every reading is
+pending. Without a complete day the page falls back to those choices in order.
+
+The chart uses the start of each interval in fixed EST (UTC−5). Hour 1 begins
+at 00:00 and hour 24 begins at 23:00. Choose a point or use the slider and arrow
+keys. Largest gap compares absolute differences. Highest reported selects the
+largest observed value. Ties select the first matching hour. The table gives
+the UTC start, delivery hour, forecast lead, original observation CSV and
+saved evidence. The filter applies to the chart, table and CSV export. Scores
+always describe the entire selected receipt.
+
 ## Interpretation
 
 A blank score means outcomes are missing, not zero error. A selected receipt's mean absolute difference is the mean of absolute matched differences; signed bias retains direction. Different receipts can refer to the same outcome, so points across receipts are not independent events. Live lead time is measured from capture to target. Historical IESO issues use source issue time and are explicitly labelled.
