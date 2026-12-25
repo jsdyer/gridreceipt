@@ -6,7 +6,7 @@ export default {
   "staleHours": 7,
   "text": {
     "eyebrow": "ELECTRICITY DEMAND / ONTARIO",
-    "intro": "Compare an Ontario forecast with reported hourly demand in megawatts.",
+    "intro": "How much electricity will Ontario need tonight? See what changed between the first forecast we saved and the last.",
     "entity-label": "Demand series",
     "bias-help": "Positive = forecast above reported demand",
     "cadence": "Collected every three hours. Saves hourly average demand forecasts for the next seven delivery dates and retrieves published hourly demand.",
@@ -19,7 +19,7 @@ export default {
     "IESO delivery days and report creation timestamps use Eastern Standard Time throughout the year (UTC−5). Hour 1 covers 00:00–01:00 EST. The chart uses fixed EST and the evidence table also gives UTC start times.",
     "Live receipts include only hours that had not started when collected. Published archive receipts are explicitly labelled: the versioned source report was issued before the target hour but retrieved later. Lead time uses capture time for live receipts and source issue time for archived reports.",
     "A reported demand value may itself be revised. Every collected version is retained; the dashboard uses the latest collected value. Mean absolute error and signed bias describe one selected receipt, not a representative performance ranking.",
-    "The dashboard shows 14 days of collections; the complete dated receipt archive is retained. Data is provided by the Independent Electricity System Operator; this project is independent of IESO."
+    "The full-day explorer shows 14 days of collections. The hour-by-hour replay spans all eligible saved forecasts, and the complete dated receipt archive is retained. Data is provided by the Independent Electricity System Operator; this project is independent of IESO."
   ],
   "sources": [
     {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ontario Electricity Demand Forecast Comparison · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><meta name="coolcode-tool" content="{{TOOL_ID}}"><link rel="stylesheet" href="./style.css">{{VISIT_COUNTER}}<link rel="canonical" href="https://coolcode.ca/gridreceipt/">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ontario Electricity Demand Forecast Comparison · CoolCode</title><meta name="description" content="{{DESCRIPTION}}"><meta name="coolcode-tool" content="{{TOOL_ID}}"><link rel="icon" href="./power.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./rewind.css">{{VISIT_COUNTER}}<link rel="canonical" href="https://coolcode.ca/gridreceipt/">
 </head>
 <body><a class="skip" href="#explorer">Skip to receipts</a><header class="top"><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a><nav aria-label="Page"><a href="#method">Sources & method</a><a href="{{SOURCE_URL}}">Source code</a></nav></header>
 <main>
@@ -8,6 +8,46 @@
   <h1>{{TITLE}}</h1><p class="intro" id="intro">{{DESCRIPTION}}</p>
   <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
   </div>
+</section>
+<section id="rewind" aria-labelledby="rw-title">
+  <div class="rw-inner" hidden>
+    <div class="rw-intro">
+      <p class="rw-kicker">ONTARIO · ONE HOUR, MANY FORECASTS</p>
+      <h2 id="rw-title">Does a later forecast always get closer?</h2>
+      <p>Pick an hour. Trace the forecasts for Ontario’s average power use, then compare them with the reported figure.</p>
+      <div class="rw-filters">
+        <label>Delivery date<select id="rw-day"></select></label>
+        <label>Start · EST<select id="rw-hour"></select></label>
+      </div>
+      <div id="rw-picks" role="group" aria-label="Try a different delivery hour"></div>
+      <p id="rw-conclusion" role="status"></p>
+    </div>
+    <div class="rw-plot">
+      <div class="rw-report"><div><span>Reported average</span><strong id="rw-demand"></strong></div><span id="rw-interval"></span></div>
+      <div class="rw-legend"><span>Forecasts (MW)</span><span>In order saved</span></div>
+      <div id="rw-chart" role="img" aria-label="Saved forecasts in order"></div>
+      <label for="rw-step"><span id="rw-step-label"></span> <span id="rw-lead"></span></label>
+      <input id="rw-step" type="range" min="1" max="2" step="1" value="1">
+      <div class="rw-jump"><button type="button" id="rw-first">First</button><button type="button" id="rw-gap">Biggest gap</button><button type="button" id="rw-last">Last</button></div>
+      <p id="rw-reading" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="rw-foot" hidden>
+    <div id="rw-pattern"></div>
+    <div class="rw-share"><a id="rw-share" target="_blank" rel="noopener">Link to this forecast ↗</a><a href="#explorer">Explore recent full days ↓</a></div>
+    <details>
+      <summary>Check each forecast and the underlying numbers</summary>
+      <p id="rw-source"></p>
+      <p><a id="rw-observation" download>Saved demand report (.json.gz)</a> · <a id="rw-month" download>Month of comparisons (.json)</a></p>
+      <p>We use IESO’s <a href="https://reports-public.ieso.ca/public/Adequacy3/">Adequacy3 AverageDemand</a> forecasts and <a href="https://reports-public.ieso.ca/public/Demand/">Ontario Demand</a> in the Hourly Demand Report. A megawatt (MW) measures power. These figures are averages over one hour. Delivery times use fixed Eastern Standard Time (UTC−5) all year.</p>
+      <p>Each dot is a distinct issue saved before the hour began, ordered by when we saved it. Equal spacing shows sequence. The time between saves varies. Lead times are rounded down to the minute, or to the hour for saves one day or more ahead. The archive samples forecasts and can miss issues. Old reports retrieved after the fact are excluded. An exact match means equal at the reported precision.</p>
+      <p>For a stable comparison we keep the first report saved after each hour ended. The recent full-day charts below use the latest saved report and may reflect revisions. A month may be incomplete, including its first and last days. The monthly tally counts each hour with at least two eligible forecasts and a report once. We compare the first and last absolute gaps. Coverage and lead times vary, so this is a description of the saved hours.</p>
+      <div class="rw-table" role="region" aria-label="All forecast captures for this hour" tabindex="0">
+        <table><caption>Download saved forecasts · timestamps in UTC</caption><thead><tr><th scope="col">Save</th><th scope="col">Issued</th><th scope="col">Saved</th><th scope="col">MW</th><th scope="col">Forecast minus report (MW)</th></tr></thead><tbody id="rw-rows"></tbody></table>
+      </div>
+    </details>
+  </div>
+  <p id="rw-loading" role="status">Finding hours with more than one forecast…</p>
 </section>
 <section id="explorer" class="explorer">
  <div class="console">
@@ -58,4 +98,4 @@
 <aside class="ticket"><span class="ticket-label">Archive begins <strong id="archive-date">Loading…</strong></span><p id="archive-count">Reading saved receipts</p><a href="./data/archive.json" download>Download archive index</a></aside>
 <section id="method" class="method"><div><p class="eyebrow">READ THE RECEIPT</p><h2>How to read the comparison</h2><div id="explanation"></div></div><aside><h3>Sources & collection</h3><ul id="sources"></ul><p id="cadence"></p><p>Data is collected by the repository workflow. This page reads saved public data; filters stay in your browser. CoolCode records aggregate page opens, without filter values.</p><a href="./data/index.json" download>Download dashboard data</a></aside></section>
 <section class="related"><h2>Ontario electricity comparisons</h2><a href="./results/">Browse dated forecast results</a><a href="./results/ontario-electricity-demand-forecast/">Hourly demand forecast versus reported demand (MW)</a><a href="https://coolcode.ca/gridpulse/monthly-generation/ontario/">Ontario monthly generation by source (MWh)</a></section><section class="related"><h2>More receipts</h2><a href="https://coolcode.ca/transitreceipt/">Transit Receipt</a><a href="https://coolcode.ca/tidereceipt/">Tide Receipt</a><a href="https://coolcode.ca/forecastreceipt/">Forecast Receipt</a><a href="https://coolcode.ca/releasereceipt/">Release Receipt</a></section>
-</main><footer><span>An independent CoolCode project.</span>{{ISSUE_LINK}}<a href="{{SOURCE_URL}}">Repository & setup</a></footer><script type="module" src="./app.mjs"></script></body></html>
+</main><footer><span>An independent CoolCode project.</span>{{ISSUE_LINK}}<a href="{{SOURCE_URL}}">Repository & setup</a></footer><script type="module" src="./rewind.mjs"></script><script type="module" src="./app.mjs"></script></body></html>

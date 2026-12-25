@@ -4,6 +4,7 @@ from datetime import timedelta
 from pathlib import Path
 from common import date,validate
 from demand_example import render
+from rewind import publish_rewind
 
 def assemble(root,output):
     receipts=[]; manifest=[]
@@ -30,4 +31,5 @@ def assemble(root,output):
     (output/'data/index.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
     (output/'data/archive.json').write_text(json.dumps(manifest,ensure_ascii=False,separators=(',',':'))+'\n')
     shutil.copytree(root/'archive',output/'archive')
+    publish_rewind(receipts, output)
     render(output, data)
